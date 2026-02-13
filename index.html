@@ -4,149 +4,307 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Machine à Glace - Votre Business Rentable au Burkina</title>
+    
+    <!-- Google Fonts: Import de la police 'Inter' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         :root {
             --couleur-principale: #2c3e50;
+            --couleur-secondaire: #3498db;
             --couleur-bouton: #2ecc71;
-            --couleur-bonus: #3498db;
-            --couleur-texte: #333;
-            --couleur-fond: #f4f4f9;
+            --couleur-bg: #f4f4f9;
+            --ombre-douce: 0 15px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0; padding: 0; background-color: var(--couleur-fond); color: var(--couleur-texte); line-height: 1.6;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--couleur-bg);
+            color: #2c3e50;
+            line-height: 1.6;
+            overflow-x: hidden;
+            animation: fadeIn 0.8s ease-in;
         }
 
-       .container { max-width: 800px; margin: 0 auto; padding: 20px; }
-       header { background-color: var(--couleur-principale); color: white; padding: 40px 20px; text-align: center; }
-       header h1 { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; }
-       video { width: 100%; max-width: 600px; border-radius: 8px; margin: 20px 0; border: 3px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-       section { padding: 40px 20px; border-bottom: 1px solid #e0e0e0; }
-       section:last-of-type { border-bottom: none; }
-       h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; color: var(--couleur-principale); }
-       
-       .transition-section { background-color: #ffffff; }
-       .transition-section .intro-text { font-size: 1.2rem; text-align: center; color: #555; max-width: 650px; margin: 0 auto 40px auto; }
-       .profiles-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; margin-bottom: 40px; }
-       .profile-card { background: #f4f4f9; padding: 20px; border-radius: 8px; }
-       .profile-card img { width: 60px; height: 60px; margin-bottom: 10px; }
-       .profile-card span { font-weight: bold; color: var(--couleur-principale); font-size: 1.1rem; }
-       .transition-cta { text-align: center; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-       .models-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 30px; }
-       .model-card { background-color: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
-       .model-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
-       .model-card img { width: 100%; height: 200px; object-fit: cover; }
-       .model-card h3 { font-size: 1.5rem; color: var(--couleur-principale); margin: 20px 0 10px 0; }
-       .model-card p { font-size: 1.1rem; color: var(--couleur-bouton); font-weight: bold; padding: 0 15px 20px 15px; margin: 0; }
-       .special-note { text-align: center; font-style: italic; color: #555; background-color: #e9ecef; padding: 15px; border-radius: 8px; }
-       
-       .benefits-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
-       .benefits-list li { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 1.1rem; display: flex; align-items: center; }
-       .benefits-list li img.icon { width: 40px; height: 40px; margin-right: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-       /* --- MODIFICATION : Section Témoignages par Image --- */
-       .testimonials-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-       }
-       .testimonial-card-image {
-            background-color: #ffffff;
-            padding: 10px; /* Petit padding pour l'effet de carte */
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
-       }
-       .testimonial-card-image:hover {
-            transform: scale(1.03);
-       }
-       .testimonial-card-image img {
-            width: 100%;
-            display: block;
-            border-radius: 4px; /* Léger arrondi pour l'image elle-même */
-       }
-       
-       .final-cta { text-align: center; margin-top: 40px; }
-       .final-cta-image { max-width: 100%; width: 500px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
-       
-       .cta-button { display: inline-block; background-color: var(--couleur-bouton); color: white!important; padding: 15px 30px; font-size: 1.2rem; font-weight: bold; text-decoration: none; border-radius: 50px; text-align: center; }
-       .cta-button:hover { background-color: #27ae60; transform: scale(1.05); }
-       
-       footer { text-align: center; padding: 20px; margin-top: 40px; font-size: 0.9rem; color: #777; }
-       footer a { color: var(--couleur-principale); text-decoration: none; }
+        header {
+            background: linear-gradient(135deg, #1e2b3c, #2c3e50);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            animation: slideInDown 1s ease;
+        }
+
+        @keyframes slideInDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* MODIFICATION : Style pour le texte en couleur */
+        .highlight {
+            font-weight: 700;
+            color: var(--couleur-bouton);
+        }
+
+        /* NOUVEAU : Animation de rebond pour le chiffre clé */
+        .animated-number {
+            display: inline-block; /* Nécessaire pour que 'transform' fonctionne */
+            animation: text-bounce 2.5s infinite;
+            animation-delay: 1s; /* Laisse le temps au titre d'apparaître */
+        }
+
+        @keyframes text-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        video {
+            width: 100%; max-width: 800px; border-radius: 20px; margin: 30px 0;
+            border: 4px solid rgba(255,255,255,0.2); box-shadow: var(--ombre-douce); transition: var(--transition);
+        }
+        video:hover { transform: scale(1.02); border-color: var(--couleur-bouton); }
+
+        .cta-button {
+            display: inline-block; background: var(--couleur-bouton); color: white !important; padding: 16px 40px;
+            font-size: 1.3rem; font-weight: 700; text-decoration: none; border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3); transition: var(--transition);
+            animation: pulse 2s infinite; border: none; cursor: pointer;
+        }
+        .cta-button:hover {
+            transform: translateY(-5px); box-shadow: 0 15px 30px rgba(46, 204, 113, 0.4); background: #27ae60;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        section {
+            padding: 80px 0; opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease; position: relative;
+        }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-separator {
+            width: 100%; height: 60px; background: linear-gradient(to right bottom, transparent 49%, var(--couleur-bg) 50%);
+            margin-top: -40px; position: relative; z-index: 1;
+        }
+        .section-separator.reverse { background: linear-gradient(to left top, transparent 49%, var(--couleur-bg) 50%); }
+
+        section:nth-child(odd) { background-color: white; }
+        section:nth-child(even) { background-color: var(--couleur-bg); }
+
+        h2 {
+            text-align: center; font-size: 2.3rem; margin-bottom: 50px;
+            color: var(--couleur-principale); position: relative;
+        }
+        h2:after {
+            content: ''; display: block; width: 80px; height: 4px;
+            background: var(--couleur-bouton); margin: 15px auto 0; border-radius: 2px;
+        }
+
+        .intro-text { text-align: center; font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; color: #555; }
+
+        .profiles-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 25px; margin: 40px 0; }
+        .profile-card {
+            background: white; padding: 25px; border-radius: 15px; text-align: center;
+            box-shadow: var(--ombre-douce); transition: var(--transition); animation: fadeInUp 0.6s ease backwards;
+        }
+        .profile-card:nth-child(1) { animation-delay: 0.1s; }
+        .profile-card:nth-child(2) { animation-delay: 0.2s; }
+        .profile-card:nth-child(3) { animation-delay: 0.3s; }
+        .profile-card:nth-child(4) { animation-delay: 0.4s; }
+        .profile-card:hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .profile-card i { font-size: 3rem; color: var(--couleur-secondaire); margin-bottom: 15px; }
+        .profile-card span { font-weight: 600; font-size: 1.1rem; }
+
+        .models-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin: 40px 0; }
+        .model-card {
+            background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--ombre-douce);
+            transition: var(--transition); animation: zoomIn 0.6s ease backwards;
+        }
+        .model-card:nth-child(1) { animation-delay: 0.1s; }
+        .model-card:nth-child(2) { animation-delay: 0.2s; }
+        .model-card:nth-child(3) { animation-delay: 0.3s; }
+        .model-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 30px 50px rgba(0,0,0,0.2); }
+        .model-card img { width: 100%; height: 220px; object-fit: cover; transition: var(--transition); }
+        .model-card:hover img { transform: scale(1.1); }
+        .model-card h3 { font-size: 1.8rem; color: var(--couleur-principale); margin: 20px 0 10px; }
+        .model-card p { font-size: 1.2rem; font-weight: bold; padding: 0 20px 20px; }
+
+        .benefits-list { list-style: none; display: grid; gap: 20px; }
+        .benefits-list li {
+            background: white; padding: 20px 25px; border-radius: 15px; box-shadow: var(--ombre-douce);
+            display: flex; align-items: center; gap: 20px; transition: var(--transition); animation: slideInLeft 0.5s ease backwards;
+        }
+        .benefits-list li:nth-child(1) { animation-delay: 0.1s; }
+        .benefits-list li:nth-child(2) { animation-delay: 0.2s; }
+        .benefits-list li:nth-child(3) { animation-delay: 0.3s; }
+        .benefits-list li:hover { transform: translateX(10px); background: #f8f9fa; }
+        .benefits-list i { font-size: 2.5rem; color: var(--couleur-bouton); }
+
+        .testimonials-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 40px 0; }
+        .testimonial-card-image {
+            background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--ombre-douce);
+            transition: var(--transition); animation: fadeInRight 0.6s ease backwards;
+        }
+        .testimonial-card-image:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card-image:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card-image:hover { transform: scale(1.03) rotate(0.5deg); box-shadow: 0 25px 45px rgba(0,0,0,0.15); }
+        .testimonial-card-image img { width: 100%; height: auto; display: block; }
+
+        .final-cta { text-align: center; }
+        .final-cta img {
+            max-width: 100%; width: 500px; border-radius: 20px; margin: 30px 0;
+            box-shadow: var(--ombre-douce); transition: var(--transition);
+        }
+        .final-cta img:hover { transform: scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.2); }
+
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white;
+            width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            transition: var(--transition); z-index: 999; text-decoration: none; animation: bounce 2s infinite;
+        }
+        .wa-float:hover { transform: scale(1.1); background: #1ebd5b; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        footer {
+            text-align: center; padding: 40px 20px;
+            background: var(--couleur-principale); color: white; margin-top: 40px;
+        }
+        footer a { color: var(--couleur-bouton); text-decoration: none; font-weight: 600; }
+        footer a:hover { text-decoration: underline; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .cta-button { font-size: 1.1rem; padding: 14px 30px; }
+            .wa-float { width: 60px; height: 60px; font-size: 2rem; bottom: 20px; right: 20px; }
+        }
     </style>
 </head>
 <body>
 
+    <a href="https://wa.me/226XXXXXXXX?text=Bonjour%2C%20j'ai%20vu%20la%20page%20et%20j'aimerais%20en%20savoir%20plus." class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
     <header>
-        <h1>Découvrez comment générer jusqu'à 360 000 FCFA par mois avec cette simple machine</h1>
-        <video poster="ton-image-video.jpg" controls autoplay muted loop> <source src="ta-video.mp4" type="video/mp4"> Votre navigateur ne supporte pas la vidéo. </video>
-        <a href="https://wa.me/226XXXXXXXX?text=Bonjour, j'ai vu la page pour la machine à glace et j'aimerais en savoir plus." class="cta-button">Discuter avec un conseiller</a>
+        <div class="container">
+            <!-- MODIFICATION : Ajout de la classe "animated-number" au span du montant -->
+            <h1>Découvrez comment générer jusqu'à <span class="highlight animated-number">360 000 FCFA par mois</span> avec cette simple machine</h1>
+            <video poster="URL_DE_VOTRE_IMAGE_POSTER.jpg" controls autoplay muted loop>
+                <source src="URL_DE_VOTRE_VIDEO.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+            <br>
+            <a href="https://wa.me/226XXXXXXXX?text=Bonjour%2C%20j'ai%20vu%20la%20page%20pour%20la%20machine%20%C3%A0%20glace%20et%20j'aimerais%20en%20savoir%20plus." class="cta-button">
+                <i class="fab fa-whatsapp"></i> Discuter avec un conseiller
+            </a>
+        </div>
     </header>
 
-    <main class="container">
-        
-        <section class="transition-section">
-            <h2>Le Business qui s'Adapte à Votre Vie (Pas l'inverse)</h2>
-            <p class="intro-text">Pensé pour être simple et rapide à lancer, que vous ayez déjà un travail ou que vous cherchiez une nouvelle source de revenus. Aucune compétence technique n'est requise.</p>
-            <div class="profiles-container">
-                <div class="profile-card"><img src="icone-fonctionnaire.png" alt="Fonctionnaire"><span>Fonctionnaire</span></div>
-                <div class="profile-card"><img src="icone-foyer.png" alt="Femme au foyer"><span>Femme au foyer</span></div>
-                <div class="profile-card"><img src="icone-entrepreneur.png" alt="Entrepreneur"><span>Entrepreneur</span></div>
-                <div class="profile-card"><img src="icone-commercant.png" alt="Commerçant"><span>Commerçant</span></div>
-            </div>
-            <div class="transition-cta">
-                <p>Vous vous reconnaissez ? Discutons de votre projet personnel.</p>
-                <a href="https://wa.me/226XXXXXXXX?text=Bonjour, je voudrais savoir si ce business est vraiment fait pour moi." class="cta-button">Parler de mon projet</a>
-            </div>
-        </section>
-
-        <section>
-            <h2>Choisissez le modèle adapté à votre ambition</h2>
-            <div class="models-container">
-                <div class="model-card"> <img src="image-basic.jpg" alt="Machine Basic"> <h3>Modèle Basic</h3> <p>Produit 10 000 FCFA / jour</p> </div>
-                <div class="model-card"> <img src="image-economique.jpg" alt="Machine Économique"> <h3>Modèle Économique</h3> <p>Produit +12 500 FCFA / jour</p> </div>
-                <div class="model-card"> <img src="image-pro.jpg" alt="Machine Pro"> <h3>Modèle Pro</h3> <p>Produit +16 000 FCFA / jour</p> </div>
-            </div>
-            <p class="special-note">Besoin d'une production supérieure ? Contactez-nous pour une solution sur mesure.</p>
-        </section>
-
-        <section>
-            <h2>🎁 Votre Pack de Démarrage Offert (Valeur : 50 000 FCFA)</h2>
-            <ul class="benefits-list">
-                <li><img src="icone-livraison.png" alt="Livraison" class="icon"><div><strong>Livraison & Installation Offertes</strong> à Ouaga.</div></li>
-                <li><img src="icone-entretien.png" alt="Entretien" class="icon"><div><strong>2 Mois de Suivi & Entretien Gratuits.</strong></div></li>
-                <li><img src="icone-conseil.png" alt="Conseils" class="icon"><div><strong>Conseils de Pro pour Vendre Vite.</strong></div></li>
-            </ul>
-        </section>
-
-        <!-- ============================================= -->
-        <!--  SECTION TÉMOIGNAGES AVEC CAPTURES D'ÉCRAN   -->
-        <!-- ============================================= -->
-        <section>
-            <h2>La preuve par l'image : Ils nous font confiance</h2>
-            <div class="testimonials-container">
-                <!-- Témoignage 1 -->
-                <div class="testimonial-card-image">
-                    <!-- **IMPORTANT** : Remplace "capture-whatsapp-1.jpg" par ta VRAIE capture -->
-                    <img src="capture-whatsapp-1.jpg" alt="Témoignage d'un client satisfait via WhatsApp">
+    <main>
+        <section id="profils">
+            <div class="container">
+                <h2>Le Business qui s'Adapte à Votre Vie</h2>
+                <p class="intro-text">Pensé pour être simple et rapide à lancer. <span class="highlight">Aucune compétence technique</span> n'est requise.</p>
+                <div class="profiles-container">
+                    <div class="profile-card"><i class="fas fa-user-tie"></i><span>Fonctionnaire</span></div>
+                    <div class="profile-card"><i class="fas fa-home"></i><span>Femme au foyer</span></div>
+                    <div class="profile-card"><i class="fas fa-briefcase"></i><span>Entrepreneur</span></div>
+                    <div class="profile-card"><i class="fas fa-store"></i><span>Commerçant</span></div>
                 </div>
-                <!-- Témoignage 2 -->
-                <div class="testimonial-card-image">
-                    <!-- **IMPORTANT** : Remplace "capture-whatsapp-2.jpg" par ta VRAIE capture -->
-                    <img src="capture-whatsapp-2.jpg" alt="Second témoignage d'un client satisfait via WhatsApp">
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="font-size: 1.1rem;">Vous vous reconnaissez ? Discutons de votre projet.</p>
+                    <a href="https://wa.me/226XXXXXXXX?text=Bonjour%2C%20je%20voudrais%20savoir%20si%20ce%20business%20est%20vraiment%20fait%20pour%20moi." class="cta-button">
+                        <i class="fab fa-whatsapp"></i> Parler de mon projet
+                    </a>
                 </div>
-                 <!-- Optionnel : ajoute un troisième témoignage en copiant le bloc ci-dessus -->
             </div>
         </section>
-        
-        <section class="final-cta">
-            <h2>Vous êtes la prochaine success story</h2>
-            <img src="dame-souriante.jpg" alt="Cliente satisfaite" class="final-cta-image">
-            <p>Cliquez ci-dessous pour parler à un conseiller et poser toutes vos questions, sans engagement.</p>
-            <a href="https://wa.me/226XXXXXXXX?text=Bonjour, j'ai vu la page et j'aimerais parler à un conseiller." class="cta-button">Contacter un conseiller</a>
+
+        <div class="section-separator"></div>
+
+        <section id="modeles">
+            <div class="container">
+                <h2>Choisissez le modèle adapté à votre ambition</h2>
+                <div class="models-container">
+                    <div class="model-card">
+                        <img src="URL_IMAGE_BASIC.jpg" alt="Machine Basic">
+                        <h3>Modèle Basic</h3>
+                        <p>Produit <span class="highlight">10 000 FCFA</span> / jour</p>
+                    </div>
+                    <div class="model-card">
+                        <img src="URL_IMAGE_ECONOMIQUE.jpg" alt="Machine Économique">
+                        <h3>Modèle Économique</h3>
+                        <p>Produit <span class="highlight">+12 500 FCFA</span> / jour</p>
+                    </div>
+                    <div class="model-card">
+                        <img src="URL_IMAGE_PRO.jpg" alt="Machine Pro">
+                        <h3>Modèle Pro</h3>
+                        <p>Produit <span class="highlight">+16 000 FCFA</span> / jour</p>
+                    </div>
+                </div>
+                <p style="text-align: center; font-style: italic; background: #e9ecef; padding: 15px; border-radius: 8px;">
+                    Besoin d'une production supérieure ? Contactez-nous.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-separator reverse"></div>
+
+        <section id="avantages">
+            <div class="container">
+                <h2>Votre Pack de Démarrage Offert (Valeur : <span class="highlight">50 000 FCFA</span>)</h2>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-truck"></i> <div><strong>Livraison & Installation Offertes</strong> à Ouaga.</div></li>
+                    <li><i class="fas fa-tools"></i> <div><strong>2 Mois de Suivi & Entretien Gratuits.</strong></div></li>
+                    <li><i class="fas fa-chart-line"></i> <div><strong>Conseils de Pro pour Vendre Vite.</strong></div></li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="section-separator"></div>
+
+        <section id="temoignages">
+            <div class="container">
+                <h2>La preuve par l'image : Ils nous font confiance</h2>
+                <div class="testimonials-container">
+                    <div class="testimonial-card-image"><img src="URL_CAPTURE_WHATSAPP_1.jpg" alt="Témoignage WhatsApp 1"></div>
+                    <div class="testimonial-card-image"><img src="URL_CAPTURE_WHATSAPP_2.jpg" alt="Témoignage WhatsApp 2"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator reverse"></div>
+
+        <section id="final-cta" class="final-cta">
+            <div class="container">
+                <h2>Vous êtes la prochaine success story</h2>
+                <img src="URL_DAME_SOURIANTE.jpg" alt="Cliente satisfaite">
+                <p style="font-size: 1.2rem; margin: 20px 0;">Cliquez ci-dessous pour poser toutes vos questions, sans engagement.</p>
+                <a href="https://wa.me/226XXXXXXXX?text=Bonjour%2C%20j'ai%20vu%20la%20page%20et%20j'aimerais%20parler%20%C3%A0%20un%20conseiller." class="cta-button">
+                    <i class="fab fa-whatsapp"></i> Contacter un conseiller
+                </a>
+            </div>
         </section>
     </main>
 
@@ -155,5 +313,23 @@
         <p><strong>Contact direct :</strong> <a href="tel:+226XXXXXXXX">+226 XX XX XX XX</a></p>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
 </body>
-          </html>
+</html>
