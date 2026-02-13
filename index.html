@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine à Glace - Votre Business Rentable au Burkina</title>
+    <style>
+        :root {
+            --couleur-principale: #2c3e50;
+            --couleur-bouton: #2ecc71;
+            --couleur-bonus: #3498db;
+            --couleur-texte: #333;
+            --couleur-fond: #f4f4f9;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0; padding: 0; background-color: var(--couleur-fond); color: var(--couleur-texte); line-height: 1.6;
+        }
+
+       .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+       header { background-color: var(--couleur-principale); color: white; padding: 40px 20px; text-align: center; }
+       header h1 { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; }
+       video { width: 100%; max-width: 600px; border-radius: 8px; margin: 20px 0; border: 3px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+       section { padding: 40px 20px; border-bottom: 1px solid #e0e0e0; }
+       section:last-of-type { border-bottom: none; }
+       h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; color: var(--couleur-principale); }
+       
+       .transition-section { background-color: #ffffff; }
+       .transition-section .intro-text { font-size: 1.2rem; text-align: center; color: #555; max-width: 650px; margin: 0 auto 40px auto; }
+       .profiles-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; margin-bottom: 40px; }
+       .profile-card { background: #f4f4f9; padding: 20px; border-radius: 8px; }
+       .profile-card img { width: 60px; height: 60px; margin-bottom: 10px; }
+       .profile-card span { font-weight: bold; color: var(--couleur-principale); font-size: 1.1rem; }
+       .transition-cta { text-align: center; }
+
+       .models-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 30px; }
+       .model-card { background-color: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+       .model-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+       .model-card img { width: 100%; height: 200px; object-fit: cover; }
+       .model-card h3 { font-size: 1.5rem; color: var(--couleur-principale); margin: 20px 0 10px 0; }
+       .model-card p { font-size: 1.1rem; color: var(--couleur-bouton); font-weight: bold; padding: 0 15px 20px 15px; margin: 0; }
+       .special-note { text-align: center; font-style: italic; color: #555; background-color: #e9ecef; padding: 15px; border-radius: 8px; }
+       
+       .benefits-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+       .benefits-list li { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 1.1rem; display: flex; align-items: center; }
+       .benefits-list li img.icon { width: 40px; height: 40px; margin-right: 20px; }
+
+       /* --- MODIFICATION : Section Témoignages par Image --- */
+       .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+       }
+       .testimonial-card-image {
+            background-color: #ffffff;
+            padding: 10px; /* Petit padding pour l'effet de carte */
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+       }
+       .testimonial-card-image:hover {
+            transform: scale(1.03);
+       }
+       .testimonial-card-image img {
+            width: 100%;
+            display: block;
+            border-radius: 4px; /* Léger arrondi pour l'image elle-même */
+       }
+       
+       .final-cta { text-align: center; margin-top: 40px; }
+       .final-cta-image { max-width: 100%; width: 500px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+       
+       .cta-button { display: inline-block; background-color: var(--couleur-bouton); color: white!important; padding: 15px 30px; font-size: 1.2rem; font-weight: bold; text-decoration: none; border-radius: 50px; text-align: center; }
+       .cta-button:hover { background-color: #27ae60; transform: scale(1.05); }
+       
+       footer { text-align: center; padding: 20px; margin-top: 40px; font-size: 0.9rem; color: #777; }
+       footer a { color: var(--couleur-principale); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Découvrez comment générer jusqu'à 360 000 FCFA par mois avec cette simple machine</h1>
+        <video poster="ton-image-video.jpg" controls autoplay muted loop> <source src="ta-video.mp4" type="video/mp4"> Votre navigateur ne supporte pas la vidéo. </video>
+        <a href="https://wa.me/226XXXXXXXX?text=Bonjour, j'ai vu la page pour la machine à glace et j'aimerais en savoir plus." class="cta-button">Discuter avec un conseiller</a>
+    </header>
+
+    <main class="container">
+        
+        <section class="transition-section">
+            <h2>Le Business qui s'Adapte à Votre Vie (Pas l'inverse)</h2>
+            <p class="intro-text">Pensé pour être simple et rapide à lancer, que vous ayez déjà un travail ou que vous cherchiez une nouvelle source de revenus. Aucune compétence technique n'est requise.</p>
+            <div class="profiles-container">
+                <div class="profile-card"><img src="icone-fonctionnaire.png" alt="Fonctionnaire"><span>Fonctionnaire</span></div>
+                <div class="profile-card"><img src="icone-foyer.png" alt="Femme au foyer"><span>Femme au foyer</span></div>
+                <div class="profile-card"><img src="icone-entrepreneur.png" alt="Entrepreneur"><span>Entrepreneur</span></div>
+                <div class="profile-card"><img src="icone-commercant.png" alt="Commerçant"><span>Commerçant</span></div>
+            </div>
+            <div class="transition-cta">
+                <p>Vous vous reconnaissez ? Discutons de votre projet personnel.</p>
+                <a href="https://wa.me/226XXXXXXXX?text=Bonjour, je voudrais savoir si ce business est vraiment fait pour moi." class="cta-button">Parler de mon projet</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Choisissez le modèle adapté à votre ambition</h2>
+            <div class="models-container">
+                <div class="model-card"> <img src="image-basic.jpg" alt="Machine Basic"> <h3>Modèle Basic</h3> <p>Produit 10 000 FCFA / jour</p> </div>
+                <div class="model-card"> <img src="image-economique.jpg" alt="Machine Économique"> <h3>Modèle Économique</h3> <p>Produit +12 500 FCFA / jour</p> </div>
+                <div class="model-card"> <img src="image-pro.jpg" alt="Machine Pro"> <h3>Modèle Pro</h3> <p>Produit +16 000 FCFA / jour</p> </div>
+            </div>
+            <p class="special-note">Besoin d'une production supérieure ? Contactez-nous pour une solution sur mesure.</p>
+        </section>
+
+        <section>
+            <h2>🎁 Votre Pack de Démarrage Offert (Valeur : 50 000 FCFA)</h2>
+            <ul class="benefits-list">
+                <li><img src="icone-livraison.png" alt="Livraison" class="icon"><div><strong>Livraison & Installation Offertes</strong> à Ouaga.</div></li>
+                <li><img src="icone-entretien.png" alt="Entretien" class="icon"><div><strong>2 Mois de Suivi & Entretien Gratuits.</strong></div></li>
+                <li><img src="icone-conseil.png" alt="Conseils" class="icon"><div><strong>Conseils de Pro pour Vendre Vite.</strong></div></li>
+            </ul>
+        </section>
+
+        <!-- ============================================= -->
+        <!--  SECTION TÉMOIGNAGES AVEC CAPTURES D'ÉCRAN   -->
+        <!-- ============================================= -->
+        <section>
+            <h2>La preuve par l'image : Ils nous font confiance</h2>
+            <div class="testimonials-container">
+                <!-- Témoignage 1 -->
+                <div class="testimonial-card-image">
+                    <!-- **IMPORTANT** : Remplace "capture-whatsapp-1.jpg" par ta VRAIE capture -->
+                    <img src="capture-whatsapp-1.jpg" alt="Témoignage d'un client satisfait via WhatsApp">
+                </div>
+                <!-- Témoignage 2 -->
+                <div class="testimonial-card-image">
+                    <!-- **IMPORTANT** : Remplace "capture-whatsapp-2.jpg" par ta VRAIE capture -->
+                    <img src="capture-whatsapp-2.jpg" alt="Second témoignage d'un client satisfait via WhatsApp">
+                </div>
+                 <!-- Optionnel : ajoute un troisième témoignage en copiant le bloc ci-dessus -->
+            </div>
+        </section>
+        
+        <section class="final-cta">
+            <h2>Vous êtes la prochaine success story</h2>
+            <img src="dame-souriante.jpg" alt="Cliente satisfaite" class="final-cta-image">
+            <p>Cliquez ci-dessous pour parler à un conseiller et poser toutes vos questions, sans engagement.</p>
+            <a href="https://wa.me/226XXXXXXXX?text=Bonjour, j'ai vu la page et j'aimerais parler à un conseiller." class="cta-button">Contacter un conseiller</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Burkina Services Connect - Tous droits réservés.</p>
+        <p><strong>Contact direct :</strong> <a href="tel:+226XXXXXXXX">+226 XX XX XX XX</a></p>
+    </footer>
+
+</body>
+          </html>
